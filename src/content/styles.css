@@ -1,0 +1,162 @@
+.yt-downloader-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  font-family: "Roboto", "Arial", sans-serif;
+  z-index: 1000;
+}
+
+.yt-downloader-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 18px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #e53935, #ff7043);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.yt-downloader-trigger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(229, 57, 53, 0.35);
+}
+
+.yt-downloader-trigger:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.yt-downloader-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.yt-downloader-chevron.open {
+  transform: rotate(-135deg);
+}
+
+.yt-downloader-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #202124;
+  color: #e8eaed;
+  border-radius: 12px;
+  padding: 8px 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.yt-downloader-menu::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 18px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.yt-downloader-section-title {
+  padding: 6px 16px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.yt-downloader-option {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 120ms ease;
+  position: relative;
+}
+
+.yt-downloader-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.yt-downloader-option.preferred {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.yt-downloader-option.preferred::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #ff8a65, #ff5252);
+}
+
+.yt-downloader-option-type {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+}
+
+.yt-downloader-option-meta {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.yt-downloader-empty,
+.yt-downloader-error,
+.yt-downloader-loading {
+  padding: 16px;
+  font-size: 13px;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.yt-downloader-error {
+  color: #ff8a80;
+}
+
+.yt-downloader-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 6px 0;
+}
+
+.yt-downloader-status {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.yt-downloader-status[data-type="error"] {
+  color: #ff8a80;
+}
+
+.yt-downloader-status[data-type="success"] {
+  color: #a5d6a7;
+}
